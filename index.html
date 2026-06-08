@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星途 — 天地玄黄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+SC:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="cosmos"></canvas>
+
+    <div id="ui-layer">
+      <header id="whisper" class="whisper">
+        <p class="whisper-line">天地玄黄，宇宙洪荒</p>
+        <p class="whisper-line delay">拖动漫游星海，触碰雾光以入境</p>
+      </header>
+
+      <button id="return-btn" class="return-btn" type="button" aria-label="返回星空">
+        <span class="return-ring"></span>
+        <span class="return-glow"></span>
+        <span class="return-text">归于星海</span>
+      </button>
+
+      <div id="content-reveal" class="content-reveal" aria-hidden="true">
+        <article id="content-body" class="content-body"></article>
+      </div>
+
+      <div id="hover-title" class="hover-title"></div>
+      <div id="scroll-hint" class="scroll-hint">
+        <span>拖拽漫游 · 滚轮前行</span>
+        <span class="hint-dot"></span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

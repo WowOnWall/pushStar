@@ -1,0 +1,323 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text-primary: rgba(230, 242, 255, 0.92);
+  --text-secondary: rgba(180, 210, 240, 0.6);
+  --text-ghost: rgba(140, 180, 220, 0.35);
+  --glow-warm: rgba(160, 200, 255, 0.55);
+  --glow-cool: rgba(100, 160, 255, 0.45);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020408;
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  color: var(--text-primary);
+  cursor: grab;
+  -webkit-font-smoothing: antialiased;
+}
+
+#cosmos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ui-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Opening whisper ── */
+.whisper {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  animation: whisper-in 4s ease 1.5s forwards;
+}
+
+.whisper-line {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  color: var(--text-ghost);
+  line-height: 2.2;
+}
+
+.whisper-line.delay {
+  animation: whisper-fade 3s ease 5s forwards;
+}
+
+@keyframes whisper-in {
+  0% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes whisper-fade {
+  to { opacity: 0.35; }
+}
+
+/* ── Hover title ── */
+.hover-title {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.6em;
+  text-indent: 0.6em;
+  color: var(--text-primary);
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  text-shadow: 0 0 30px var(--glow-cool), 0 0 60px rgba(100, 160, 255, 0.15);
+  pointer-events: none;
+}
+
+.hover-title.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hover-title .subtitle {
+  display: block;
+  font-size: 0.55em;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: var(--text-secondary);
+  margin-top: 0.4em;
+  font-style: italic;
+}
+
+/* ── Scroll hint ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--text-ghost);
+  opacity: 0;
+  animation: hint-in 3s ease 8s forwards;
+  transition: opacity 1s ease;
+}
+
+.scroll-hint.hidden {
+  opacity: 0 !important;
+}
+
+.hint-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-ghost);
+  animation: hint-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes hint-in {
+  to { opacity: 0.6; }
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.6); }
+}
+
+/* ── Content reveal ── */
+.content-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 50%,
+    rgba(6, 12, 28, 0.7) 0%,
+    rgba(2, 6, 16, 0.9) 65%,
+    rgba(2, 4, 12, 0.97) 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+  cursor: pointer;
+}
+
+.content-reveal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+}
+
+.content-body {
+  max-width: 520px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+  pointer-events: none;
+}
+
+.content-reveal.active .content-body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.content-body h2 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  margin-bottom: 0.3em;
+  text-shadow: 0 0 40px var(--glow-warm);
+}
+
+.content-body .subtitle {
+  font-size: 0.9rem;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.content-body p {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 1.2em;
+}
+
+.content-body p:last-child {
+  margin-bottom: 0;
+}
+
+.content-body .age-tag {
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.25em;
+  color: var(--glow-cool);
+  margin-bottom: 1.8rem;
+  opacity: 0.75;
+}
+
+/* ── Return button（独立于内容层，确保可点击） ── */
+.return-btn {
+  position: fixed;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(4, 10, 24, 0.55);
+  border: none;
+  cursor: pointer;
+  padding: 1rem 2.8rem;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1000;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+}
+
+.return-btn.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.return-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(100, 160, 255, 0.2);
+  animation: return-breathe 3s ease-in-out infinite;
+}
+
+@keyframes return-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.08); opacity: 0.8; }
+}
+
+.return-text {
+  position: relative;
+  z-index: 1;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.45em;
+  text-indent: 0.45em;
+  color: var(--text-ghost);
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.return-glow {
+  position: absolute;
+  inset: -6px -16px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse, rgba(80, 140, 255, 0.12) 0%, transparent 70%);
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+}
+
+.return-btn:hover .return-text {
+  color: var(--text-primary);
+  text-shadow: 0 0 24px var(--glow-cool);
+}
+
+.return-btn:hover .return-glow {
+  opacity: 1;
+}
+
+/* ── Immersed state ── */
+body.immersed #cosmos {
+  pointer-events: none;
+}
+
+body.immersed .whisper,
+body.immersed .scroll-hint,
+body.immersed .hover-title {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+body.immersed {
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .content-body {
+    padding: 1.5rem;
+    max-width: 90vw;
+  }
+
+  .whisper-line {
+    letter-spacing: 0.2em;
+    font-size: 0.9rem;
+  }
+}
