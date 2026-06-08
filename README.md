@@ -56,7 +56,7 @@ npm run dev
 ### 安装与运行
 
 ```bash
-git clone https://github.com/<你的用户名>/pushStar.git
+git clone https://github.com/wowonwall/pushStar.git
 cd pushStar
 npm install
 npm run dev
